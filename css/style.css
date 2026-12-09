@@ -1,0 +1,374 @@
+
+/* =====================================
+   1. CSS VARIABLES - LIGHT THEME
+===================================== */
+
+:root {
+    --primary: #4f46e5;
+    --primary-hover: #4338ca;
+    --background: #f8fafc;
+    --surface: #ffffff;
+    --text: #1e293b;
+    --muted: #64748b;
+    --border: #e2e8f0;
+    --accent: #e0e7ff;
+    --shadow: 0 8px 25px rgba(0, 0, 0, 0.07);
+    --radius: 14px;
+    --transition: 0.3s ease;
+}
+
+/* =====================================
+   2. DARK THEME VARIABLES
+===================================== */
+
+body.dark-theme {
+    --background: #0f172a;
+    --surface: #1e293b;
+    --text: #f1f5f9;
+    --muted: #cbd5e1;
+    --border: #334155;
+    --accent: #312e81;
+    --shadow: 0 8px 25px rgba(0, 0, 0, 0.25);
+}
+
+/* =====================================
+   3. GENERAL STYLING
+===================================== */
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+html {
+    scroll-behavior: smooth;
+}
+
+body {
+    font-family: Arial, sans-serif;
+    background: var(--background);
+    color: var(--text);
+    line-height: 1.7;
+    min-height: 100vh;
+    display: flex;
+    flex-direction: column;
+    transition: background var(--transition),
+                color var(--transition);
+}
+
+/* =====================================
+   4. HEADER - FLEXBOX
+===================================== */
+
+header {
+    background: var(--surface);
+    color: var(--text);
+    padding: 22px 5%;
+    box-shadow: var(--shadow);
+
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 18px;
+}
+
+header h1 {
+    font-size: clamp(1.6rem, 4vw, 2.2rem);
+    color: var(--primary);
+}
+
+/* =====================================
+   5. NAVIGATION - FLEXBOX
+===================================== */
+
+nav {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: center;
+    align-items: center;
+    gap: 10px;
+}
+
+nav a {
+    color: var(--text);
+    text-decoration: none;
+    font-weight: bold;
+    padding: 9px 15px;
+    border-radius: 8px;
+    transition: background var(--transition),
+                color var(--transition);
+}
+
+nav a:hover {
+    background: var(--accent);
+    color: var(--primary);
+}
+
+/* =====================================
+   6. MAIN LAYOUT - CSS GRID
+===================================== */
+
+main {
+    width: min(1100px, 92%);
+    margin: 0 auto;
+    padding: 45px 0;
+    flex: 1;
+
+    display: grid;
+    grid-template-columns: minmax(0, 1fr);
+    gap: 25px;
+}
+
+section,
+aside {
+    background: var(--surface);
+    padding: clamp(20px, 4vw, 40px);
+    border: 1px solid var(--border);
+    border-radius: var(--radius);
+    box-shadow: var(--shadow);
+    transition: background var(--transition);
+}
+
+section {
+    width: 100%;
+}
+
+aside {
+    text-align: center;
+    background: var(--accent);
+}
+
+/* =====================================
+   7. PROJECTS - CSS GRID
+===================================== */
+
+section:has(article) {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(min(100%, 220px), 1fr));
+    gap: 20px;
+}
+
+section:has(article) h2 {
+    grid-column: 1 / -1;
+}
+
+article {
+    padding: 22px;
+    background: var(--background);
+    border: 1px solid var(--border);
+    border-radius: var(--radius);
+    transition: transform var(--transition),
+                box-shadow var(--transition);
+}
+
+article:hover {
+    transform: translateY(-5px);
+    box-shadow: var(--shadow);
+}
+
+/* =====================================
+   8. HEADINGS AND TEXT
+===================================== */
+
+h2,
+h3 {
+    color: var(--primary);
+    margin-bottom: 18px;
+}
+
+h3 {
+    font-size: 1.2rem;
+}
+
+p {
+    margin-bottom: 15px;
+}
+
+ul {
+    padding-left: 25px;
+    margin-bottom: 20px;
+}
+
+li {
+    margin-bottom: 8px;
+}
+
+/* =====================================
+   9. CONTACT FORM
+===================================== */
+
+form {
+    width: 100%;
+    max-width: 550px;
+    margin: 25px auto;
+}
+
+form div {
+    margin-bottom: 20px;
+}
+
+label {
+    display: block;
+    margin-bottom: 8px;
+    font-weight: bold;
+}
+
+input,
+textarea {
+    width: 100%;
+    padding: 13px;
+    font: inherit;
+    color: var(--text);
+    background: var(--background);
+    border: 1px solid var(--border);
+    border-radius: 8px;
+}
+
+textarea {
+    resize: vertical;
+}
+
+/* =====================================
+   10. BUTTONS
+===================================== */
+
+button {
+    padding: 12px 22px;
+    background: var(--primary);
+    color: white;
+    border: none;
+    border-radius: 8px;
+    font-size: 1rem;
+    font-weight: bold;
+    cursor: pointer;
+    transition: background var(--transition),
+                transform var(--transition);
+}
+
+button:hover {
+    background: var(--primary-hover);
+    transform: translateY(-2px);
+}
+
+/* =====================================
+   11. ACCESSIBILITY
+===================================== */
+
+a:focus-visible,
+button:focus-visible,
+input:focus-visible,
+textarea:focus-visible {
+    outline: 3px solid #f59e0b;
+    outline-offset: 4px;
+}
+
+/* =====================================
+   12. FOOTER
+===================================== */
+
+footer {
+    background: var(--surface);
+    color: var(--muted);
+    text-align: center;
+    padding: 22px;
+    border-top: 1px solid var(--border);
+}
+
+/* =====================================
+   13. TABLET RESPONSIVE DESIGN
+===================================== */
+
+@media (min-width: 600px) {
+    header {
+        padding: 25px 5%;
+    }
+
+    main {
+        padding: 55px 0;
+    }
+
+    nav {
+        gap: 15px;
+    }
+}
+
+/* =====================================
+   14. DESKTOP RESPONSIVE DESIGN
+===================================== */
+
+@media (min-width: 900px) {
+    main {
+        grid-template-columns: minmax(0, 2fr) minmax(220px, 1fr);
+        align-items: start;
+    }
+
+    header {
+        flex-direction: row;
+        justify-content: space-between;
+    }
+
+    section:only-child {
+        grid-column: 1 / -1;
+    }
+}
+
+/* =====================================
+   15. SMALL MOBILE SCREENS
+===================================== */
+
+@media (max-width: 400px) {
+    nav {
+        gap: 4px;
+    }
+
+    nav a {
+        padding: 7px;
+        font-size: 0.9rem;
+    }
+
+    main {
+        width: 94%;
+    }
+}
+
+/* =====================================
+   16. REDUCED MOTION ACCESSIBILITY
+===================================== */
+
+@media (prefers-reduced-motion: reduce) {
+    *,
+    *::before,
+    *::after {
+        scroll-behavior: auto !important;
+        transition-duration: 0.01ms !important;
+        animation-duration: 0.01ms !important;
+    }
+}
+/* Mobile Navigation Menu */
+
+#menu-toggle {
+    display: none;
+}
+
+@media (max-width: 600px) {
+
+    #menu-toggle {
+        display: block;
+    }
+
+    header nav {
+        display: none;
+        flex-direction: column;
+        width: 100%;
+    }
+
+    header nav.active {
+        display: flex;
+    }
+
+    header nav a {
+        width: 100%;
+        text-align: center;
+    }
+}
